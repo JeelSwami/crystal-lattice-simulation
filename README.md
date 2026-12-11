@@ -2,7 +2,7 @@
 
 ![HTML5](https://img.shields.io/badge/HTML5-drag%20%26%20drop-e34f26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla%2C%20zero%20dependencies-f7df1e)
-![CSS3](https://img.shields.io/badge/CSS3-responsive%20grid-264de4)
+![CSS3](https://img.shields.io/badge/CSS3-grid%20layout-264de4)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey)](LICENSE)
 
@@ -10,18 +10,18 @@
 
 ## What is this?
 
-An interactive, single-page web simulation that teaches the fundamentals of condensed matter physics and solid-state chemistry. You build a 2D cross-section of a sodium chloride (NaCl) crystal by dragging ions onto a lattice grid, and the app scores the stability of your arrangement in real time.
+An interactive single-page simulation of why NaCl ions alternate in the rock-salt structure. You build a 2D cross-section of a sodium chloride (NaCl) crystal by dragging ions onto a lattice grid, and the app scores the stability of your arrangement in real time.
 
 ![The simulator with a completed NaCl lattice: alternating Na+ and Cl- ions on the 3x3 grid and a lattice energy readout of -42 eV](screenshot.png)
 
 ## Why did I build it?
 
-Ionic crystal structure is usually taught with static diagrams, but the reason NaCl adopts the rock-salt structure is an energy argument, and energy arguments make more sense when you can experiment with them. Placing ions by hand and watching the energy readout respond turns "opposite charges alternate" from a fact to memorize into a result you discover.
+Ionic crystal structure is usually taught with static diagrams, but the reason NaCl adopts the rock-salt structure is an energy argument, and energy arguments make more sense when you can experiment with them. Placing ions by hand and watching the energy change shows why opposite charges alternate.
 
 ## The physics
 
-- **Ionic bonding and crystal structure.** Solids adopt the arrangement that minimizes total energy. The simulator replicates the cubic rock-salt configuration, where Na+ cations and Cl- anions alternate on the lattice.
-- **Coulombic lattice energy.** Stability is modeled with simplified Coulomb's law indicators: adjacent opposite ions contribute attraction (E < 0), adjacent identical ions contribute repulsion (E > 0). The dashboard reports the running total in electron-volts as you place each ion, and recognizes a perfectly alternating lattice.
+- Ionic bonding and crystal structure. Solids adopt the arrangement that minimizes total energy. The simulator replicates the cubic rock-salt configuration, where Na+ cations and Cl- anions alternate on the lattice.
+- Coulombic lattice energy. Stability is scored with fixed nearest-neighbor terms: -3.5 for each adjacent pair of opposite ions and +2.5 for each adjacent pair of identical ions. The values are illustrative and labeled eV. The dashboard reports the running total as you place each ion and labels the arrangement as unstable (E > 0) or stable (E < 0).
 
 ## How do I run it?
 
@@ -32,23 +32,23 @@ git clone https://github.com/JeelSwami/crystal-lattice-simulation.git
 open crystal-lattice-simulation/index.html
 ```
 
-No build step, no dependencies: any modern browser works.
+It needs no build step or dependencies and runs in any desktop browser.
 
 ## Features
 
-- **Drag and drop.** Drag unlimited ions from the supply bin into grid positions, using native HTML5 drag-and-drop.
-- **Real-time energy engine.** Every placement immediately updates the lattice energy and the stability verdict.
-- **Clear and retry.** Reset the lattice instantly to test alternative arrangements, including deliberately unstable ones.
+- Drag and drop. Drag unlimited ions from the supply bin into grid positions, using native HTML5 drag-and-drop.
+- Energy readout. Each placement updates the lattice energy and the stability message.
+- Clear and retry. Reset the lattice to test other arrangements, including unstable ones.
 
 ## Key technologies
 
-Vanilla JavaScript, semantic HTML5 and CSS3. The physics engine, the drag-and-drop handling and the nearest-neighbor energy bookkeeping live in one file with zero external dependencies.
+Vanilla JavaScript, HTML5 and CSS3. The drag-and-drop handling and the nearest-neighbor energy calculation are in `index.html`, with no external dependencies.
 
 ## Project structure
 
 ```text
 ├── index.html      # Simulator layout, interface, and physics engine
-├── style.css       # Responsive grid layout and ion styling
+├── style.css       # Grid layout and ion styling
 ├── screenshot.png  # README preview
 └── README.md
 ```
