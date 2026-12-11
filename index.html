@@ -73,13 +73,20 @@
                 
                 // Only drop if node is completely empty
                 if (!latticeState[index]) {
-                    let ionType = ev.dataTransfer.getData("text"); // 'na' or 'cl'
-                    let originalAtom = document.getElementById(ionType);
+                    let draggedId = ev.dataTransfer.getData("text"); // 'na', 'cl', or a placed ion such as 'na-1700000000000'
+                    let draggedAtom = document.getElementById(draggedId);
+                    let ionType = draggedId.split("-")[0]; // 'na' or 'cl'
+                    let fromNode = draggedAtom.closest('.grid-node');
                     
-                    let clonedAtom = originalAtom.cloneNode(true);
-                    clonedAtom.id = ionType + "-" + Date.now(); 
-                    
-                    targetNode.appendChild(clonedAtom);
+                    if (fromNode) {
+                        // A placed ion moves: free its old node instead of copying it
+                        latticeState[parseInt(fromNode.getAttribute('data-index'))] = null;
+                        targetNode.appendChild(draggedAtom);
+                    } else {
+                        let clonedAtom = draggedAtom.cloneNode(true);
+                        clonedAtom.id = ionType + "-" + Date.now(); 
+                        targetNode.appendChild(clonedAtom);
+                    }
                     latticeState[index] = ionType;
                     
                     calculateLatticeEnergy();
